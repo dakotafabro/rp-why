@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import ClassVar, Dict, List, Tuple, Optional
 from collections import defaultdict
 
+from rp_why_sessions import connect_sessions, default_sessions_db, describe_sources
 from rp_why_core import (
     DOK_PATTERNS as CORE_DOK_PATTERNS,
     TM_TIERS as CORE_TM_TIERS,
@@ -47,11 +48,7 @@ class RPWhyAnalyzer:
     # Database and config paths (cross-platform)
     @staticmethod
     def _get_sessions_db() -> Path:
-        import platform
-        if platform.system() == "Windows":
-            return Path(os.environ.get("LOCALAPPDATA", "")) / "goose" / "sessions" / "sessions.db"
-        else:
-            return Path.home() / ".local/share/goose/sessions/sessions.db"
+        return default_sessions_db()
 
     @staticmethod
     def _get_baseline_file() -> Path:
@@ -75,11 +72,11 @@ class RPWhyAnalyzer:
         self.conn = None
 
     def connect(self) -> bool:
-        if not self._get_sessions_db().exists():
-            print(f"Sessions database not found at {self._get_sessions_db()}")
-            return False
         try:
-            self.conn = sqlite3.connect(str(self._get_sessions_db()))
+            self.conn = connect_sessions()
+            if self.conn is None:
+                print(f"Sessions database not found at {describe_sources()}")
+                return False
             self.conn.row_factory = sqlite3.Row
             return True
         except sqlite3.Error as e:
@@ -1385,7 +1382,7 @@ class RPWhyAnalyzer:
 
         # Footer
         print("-" * 66)
-        print(f"Data source: {self._get_sessions_db()}")
+        print(f"Data source: {describe_sources()}")
         print("Methodology: DOK keyword classification, compression detection")
         print("(short prompt + established context), adjusted DOK (+1 for")
         print("compressed prompts, capped at 4).")

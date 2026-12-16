@@ -468,12 +468,11 @@ def detect_command_in_run(
 
 
 def load_runs_from_db(limit: int = 20) -> List[dict]:
-    import sqlite3
-    db_path = Path.home() / ".local" / "share" / "goose" / "sessions" / "sessions.db"
-    if not db_path.exists():
-        return []
+    from rp_why_sessions import connect_sessions
 
-    conn = sqlite3.connect(str(db_path))
+    conn = connect_sessions()
+    if conn is None:
+        return []
     cursor = conn.cursor()
 
     cursor.execute('''

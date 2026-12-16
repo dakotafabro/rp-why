@@ -18,6 +18,7 @@ Commands:
 from __future__ import annotations
 
 from rp_why_baseline import RPWhyAnalyzer
+from rp_why_sessions import describe_sources
 from rp_why_core import aggregate_session_metadata, calculate_adt_zone, estimate_tm_tier
 from rp_why_ce import (
     parse_implicit_commands, find_agents_md_files, compute_ce_report,
@@ -252,7 +253,7 @@ class RPWhySkill:
 
             output.append("")
             output.append("-" * 70)
-            output.append("Source: ~/.local/share/goose/sessions/sessions.db")
+            output.append(f"Source: {describe_sources()}")
             output.append("Field:  accumulated_total_tokens (full session spend)")
             output.append("")
 

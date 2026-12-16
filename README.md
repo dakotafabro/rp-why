@@ -167,13 +167,23 @@ Consider extending one thread into a multi-session investigation.
   - **macOS/Linux**: `~/.local/share/goose/sessions/`
   - **Windows**: `%LOCALAPPDATA%\goose\sessions\`
 
+### Reading more than one session database
+
+Goose can keep sessions in more than one place, for example when a tool runs goose with its own data root. Set `RPWHY_SESSIONS_DBS` to a list of goose `sessions.db` paths, separated like `PATH` (`:` on macOS and Linux, `;` on Windows), and rp-why analyzes them together:
+
+```bash
+RPWHY_SESSIONS_DBS="$HOME/.local/share/goose/sessions/sessions.db:/path/to/other/data/sessions/sessions.db"
+```
+
+With more than one path, rp-why opens each database read-only and copies its sessions and messages into one in-memory database, so analysis uses more memory than with one database. Session IDs from the second database on get a numeric prefix (`1:20261215_1`), so sessions from different databases never collide. Missing paths are skipped. With the variable unset or empty, rp-why reads the default database above.
+
 ## Tests
 
 ```bash
 python3 -m unittest discover -s tests
 ```
 
-The tests pin the diagnostic zone and Orchestra tier rules in `scripts/rp_why_core.py`.
+The tests pin the diagnostic zone and Orchestra tier rules in `scripts/rp_why_core.py` and how `scripts/rp_why_sessions.py` reads one or several session databases.
 
 ## Upgrading from v3
 
