@@ -257,6 +257,10 @@ See [SKILL.md](./SKILL.md) for full documentation, including:
 
 ## Changelog
 
+### v4.2.0 (December 2026)
+
+**Several goose session databases.** Set `RPWHY_SESSIONS_DBS` to a list of goose `sessions.db` paths and rp-why analyzes them together, for example when a tool runs goose with its own data root. See [Reading more than one sessions database](#reading-more-than-one-session-database).
+
 ### v4.1.3 (November 2026)
 
 **Measured token cost.** `token_cost` is 4700 (was 3600), the cost usebpm.dev measures from `SKILL.md` at about 4 characters per token, rounded to the nearest 100.
